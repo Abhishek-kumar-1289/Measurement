@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attenuation and Bending Losses - Virtual Lab</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    background: white;
+}
+
+.header {
+    height: 115px;
+    display: flex;
+    align-items: center;
+    padding: 0 35px;
+    border-bottom: 8px solid #f47721;
+}
+
+.menu {
+    font-size: 32px;
+    color: #777;
+    cursor: pointer;
+    margin-right: 55px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 48px;
+}
+
+.logo-text {
+    color: #3987a8;
+    font-size: 30px;
+}
+
+.logo-text span {
+    color: #82b64b;
+}
+
+.logo small {
+    display: block;
+    font-size: 12px;
+    color: #777;
+}
+
+.breadcrumb {
+    padding: 30px;
+    font-size: 25px;
+    color: #5388a5;
+}
+
+.breadcrumb span {
+    margin: 0 12px;
+}
+
+.container {
+    display: flex;
+    min-height: 75vh;
+}
+
+.sidebar {
+    width: 230px;
+    min-width: 230px;
+    border-right: 1px solid #ddd;
+    padding: 15px 0;
+}
+
+.sidebar a {
+    display: block;
+    padding: 17px 30px;
+    text-decoration: none;
+    color: #526779;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    color: #ed782c;
+    background: #fff8f2;
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+    padding: 45px;
+}
+
+.content h1 {
+    text-align: right;
+    color: #4d9ab9;
+    font-size: 32px;
+    font-weight: normal;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.content h2 {
+    font-size: 23px;
+    font-weight: normal;
+    margin-top: 28px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.content p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-top: 18px;
+}
+
+.content ul {
+    margin: 20px 0 0 28px;
+    line-height: 2;
+    font-size: 17px;
+}
+
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+}
+
+.simulation-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 28px;
+    background: #f47721;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.quiz-question {
+    margin-top: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.question-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.quiz-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 15px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.quiz-option.correct {
+    background: #e8f5e9;
+    border-color: #4caf50;
+    color: #1b5e20;
+    font-weight: bold;
+}
+
+.quiz-option.incorrect {
+    background: #ffebee;
+    border-color: #f44336;
+    color: #b71c1c;
+}
+
+.explanation {
+    display: none;
+    margin-top: 12px;
+    padding: 14px;
+    background: #f4f9fb;
+    border-left: 4px solid #4d9ab9;
+    line-height: 1.6;
+}
+
+.explanation.show {
+    display: block;
+}
+
+.quiz-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.quiz-btn {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.submit-btn {
+    background: #f47721;
+    color: white;
+}
+
+.reset-btn {
+    background: #ddd;
+}
+
+.score-box {
+    display: none;
+    margin-top: 20px;
+    padding: 16px;
+    background: #eef7fa;
+    border: 1px solid #4d9ab9;
+    border-radius: 6px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.score-box.show {
+    display: block;
+}
+
+.sidebar-hidden .sidebar {
+    display: none;
+}
+
+.footer {
+    padding: 20px;
+    text-align: center;
+    color: #777;
+    border-top: 1px solid #ddd;
+}
+
+@media(max-width: 700px) {
+    .header {
+        height: 85px;
+        padding: 10px;
+    }
+
+    .menu {
+        margin-right: 20px;
+    }
+
+    .logo-text {
+        font-size: 23px;
+    }
+
+    .breadcrumb {
+        font-size: 15px;
+        padding: 20px 10px;
+    }
+
+    .sidebar {
+        width: 120px;
+        min-width: 120px;
+    }
+
+    .sidebar a {
+        font-size: 13px;
+        padding: 13px 8px;
+    }
+
+    .content {
+        padding: 20px 12px;
+    }
+
+    .content h1 {
+        font-size: 21px;
+    }
+
+    .content h2 {
+        font-size: 18px;
+    }
+
+    .content p,
+    .quiz-option {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="menu" onclick="toggleSidebar()">☰</div>
+    <div class="logo">
+        <div class="logo-icon">🧪</div>
+        <div>
+            <div class="logo-text">Virtual <span>Labs</span></div>
+            <small>An Educational Virtual Laboratory</small>
+        </div>
+    </div>
+</header>
+
+<div class="breadcrumb">
+    Physical Sciences <span>❯</span>
+    Optical Communication <span>❯</span>
+    Experiments
+</div>
+
+<div class="container" id="mainContainer">
+
+<nav class="sidebar">
+    <a onclick="showPage('aim',this)" class="active">Aim</a>
+    <a onclick="showPage('theory',this)">Theory</a>
+    <a onclick="showPage('pretest',this)">Pretest</a>
+    <a onclick="showPage('procedure',this)">Procedure</a>
+    <a onclick="showPage('simulation',this)">Simulation</a>
+    <a onclick="showPage('posttest',this)">Posttest</a>
+    <a onclick="showPage('references',this)">References</a>
+    <a onclick="showPage('feedback',this)">Feedback</a>
+</nav>
+
+<main class="content">
+
+<section id="aim" class="page-section active">
+    <h1>Attenuation and Bending Losses in Single-Mode vs Multimode Fibres</h1>
+
+    <h2>Aim</h2>
+    <p>To measure and compare attenuation loss and bending loss in single-mode (SM) and multimode (MM) optical fibres.</p>
+
+    <h2>About the Experiment</h2>
+    <p>This experiment studies the reduction in optical power during transmission and the additional loss caused by bending an optical fibre.</p>
+    <p>Students can compare input and output optical power, calculate attenuation in dB/km, and observe how bending radius affects received power.</p>
+</section>
+
+<section id="theory" class="page-section">
+    <h1>Theory</h1>
+
+    <h2>Attenuation in Optical Fibres</h2>
+    <p>Attenuation is the reduction in optical power as light travels through a fibre. It is commonly expressed in dB/km. The main causes include absorption and scattering.</p>
+
+    <p><b>Attenuation formula:</b></p>
+    <p>α = (10/L) log₁₀(Pin/Pout)</p>
+    <p>Where Pin is input power, Pout is output power, and L is fibre length in kilometres.</p>
+
+    <h2>Bending Loss</h2>
+    <p>Bending loss is the additional optical power loss that occurs when a fibre is curved. A tight bend can allow some guided light to escape from the core.</p>
+
+    <p><b>Bending loss formula:</b></p>
+    <p>Lb = 10 log₁₀(Pstraight/Pbent)</p>
+
+    <h2>Single-Mode vs Multimode Fibre</h2>
+    <ul>
+        <li>Single-mode fibre carries one fundamental propagation mode.</li>
+        <li>Multimode fibre carries multiple propagation modes.</li>
+        <li>Single-mode fibre is commonly used for long-distance communication.</li>
+        <li>Multimode fibre is commonly used for shorter-distance links.</li>
+        <li>Bending loss depends on fibre design, wavelength and bend radius.</li>
+    </ul>
+
+    <h2>Major Causes of Loss</h2>
+    <ul>
+        <li>Material absorption</li>
+        <li>Rayleigh scattering</li>
+        <li>Macrobending</li>
+        <li>Microbending</li>
+        <li>Connector and splice losses</li>
+    </ul>
+</section>
+
+<section id="pretest" class="page-section">
+    <h1>Pretest</h1>
+    <h2>Test Your Knowledge</h2>
+
+    <form id="pretest-form">
+
+    <div class="quiz-question" data-answer="b">
+        <div class="question-title">1. What is attenuation in an optical fibre?</div>
+        <label class="quiz-option"><input type="radio" name="pretest_q1" value="a"> a) Increase in optical power</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q1" value="b"> b) Reduction in optical power</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q1" value="c"> c) Increase in fibre length</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q1" value="d"> d) Change in colour</label>
+        <div class="explanation"><b>Correct Answer: b) Reduction in optical power.</b><br>Attenuation is the decrease in optical signal power as light travels through the fibre.</div>
+    </div>
+
+    <div class="quiz-question" data-answer="a">
+        <div class="question-title">2. What is the common unit of fibre attenuation?</div>
+        <label class="quiz-option"><input type="radio" name="pretest_q2" value="a"> a) dB/km</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q2" value="b"> b) Volt</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q2" value="c"> c) Ampere</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q2" value="d"> d) Hertz</label>
+        <div class="explanation"><b>Correct Answer: a) dB/km.</b><br>Attenuation per unit length is commonly expressed in decibels per kilometre.</div>
+    </div>
+
+    <div class="quiz-question" data-answer="c">
+        <div class="question-title">3. Which two processes are major causes of attenuation?</div>
+        <label class="quiz-option"><input type="radio" name="pretest_q3" value="a"> a) Reflection and amplification</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q3" value="b"> b) Heating and cooling</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q3" value="c"> c) Absorption and scattering</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q3" value="d"> d) Modulation and switching</label>
+        <div class="explanation"><b>Correct Answer: c) Absorption and scattering.</b><br>Both processes reduce the optical power transmitted through a fibre.</div>
+    </div>
+
+    <div class="quiz-question" data-answer="b">
+        <div class="question-title">4. What is bending loss?</div>
+        <label class="quiz-option"><input type="radio" name="pretest_q4" value="a"> a) Loss due to electrical resistance</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q4" value="b"> b) Optical power loss due to bending</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q4" value="c"> c) Increase in signal frequency</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q4" value="d"> d) Increase in fibre diameter</label>
+        <div class="explanation"><b>Correct Answer: b) Optical power loss due to bending.</b><br>Bending can cause guided light to escape from the fibre.</div>
+    </div>
+
+    <div class="quiz-question" data-answer="a">
+        <div class="question-title">5. Which type of fibre supports only one spatial propagation mode?</div>
+        <label class="quiz-option"><input type="radio" name="pretest_q5" value="a"> a) Single-mode fibre</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q5" value="b"> b) Multimode fibre</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q5" value="c"> c) Copper cable</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q5" value="d"> d) Coaxial cable</label>
+        <div class="explanation"><b>Correct Answer: a) Single-mode fibre.</b><br>Single-mode fibre supports one fundamental spatial mode.</div>
+    </div>
+
+    <div class="quiz-question" data-answer="c">
+        <div class="question-title">6. Which type of fibre carries multiple light modes?</div>
+        <label class="quiz-option"><input type="radio" name="pretest_q6" value="a"> a) Single-mode fibre</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q6" value="b"> b) Metal wire</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q6" value="c"> c) Multimode fibre</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q6" value="d"> d) Electrical cable</label>
+        <div class="explanation"><b>Correct Answer: c) Multimode fibre.</b><br>Multimode fibre supports several propagation modes.</div>
+    </div>
+
+    <div class="quiz-question" data-answer="b">
+        <div class="question-title">7. What happens when the bend radius becomes very small?</div>
+        <label class="quiz-option"><input type="radio" name="pretest_q7" value="a"> a) Bending loss always becomes zero</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q7" value="b"> b) Bending loss can increase</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q7" value="c"> c) Fibre length increases</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q7" value="d"> d) Optical power increases</label>
+        <div class="explanation"><b>Correct Answer: b) Bending loss can increase.</b><br>A tighter bend can allow more guided light to escape.</div>
+    </div>
+
+    <div class="quiz-question" data-answer="a">
+        <div class="question-title">8. Which device is commonly used to measure optical output power?</div>
+        <label class="quiz-option"><input type="radio" name="pretest_q8" value="a"> a) Optical power meter</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q8" value="b"> b) Voltmeter</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q8" value="c"> c) Ammeter</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q8" value="d"> d) Thermometer</label>
+        <div class="explanation"><b>Correct Answer: a) Optical power meter.</b><br>An optical power meter measures the power of an optical signal.</div>
+    </div>
+
+    <div class="quiz-question" data-answer="c">
+        <div class="question-title">9. What does a higher attenuation value indicate?</div>
+        <label class="quiz-option"><input type="radio" name="pretest_q9" value="a"> a) Less power loss</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q9" value="b"> b) No power loss</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q9" value="c"> c) More power loss per unit length</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q9" value="d"> d) Higher fibre diameter</label>
+        <div class="explanation"><b>Correct Answer: c) More power loss per unit length.</b><br>A higher attenuation coefficient means greater optical power reduction per kilometre.</div>
+    </div>
+
+    <div class="quiz-question" data-answer="b">
+        <div class="question-title">10. What is the main purpose of this experiment?</div>
+        <label class="quiz-option"><input type="radio" name="pretest_q10" value="a"> a) To measure electrical resistance</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q10" value="b"> b) To compare attenuation and bending losses in SM and MM fibres</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q10" value="c"> c) To measure sound frequency</label>
+        <label class="quiz-option"><input type="radio" name="pretest_q10" value="d"> d) To measure temperature</label>
+        <div class="explanation"><b>Correct Answer: b) To compare attenuation and bending losses in SM and MM fibres.</b><br>The experiment compares the optical power losses in both fibre types.</div>
+    </div>
+
+    <div class="quiz-actions">
+        <button type="button" class="quiz-btn submit-btn" onclick="submitQuiz('pretest-form','pretest-score')">Submit Pretest</button>
+        <button type="button" class="quiz-btn reset-btn" onclick="resetQuiz('pretest-form','pretest-score')">Reset</button>
+    </div>
+    <div id="pretest-score" class="score-box"></div>
+    </form>
+</section>
+
+<section id="procedure" class="page-section">
+    <h1>Procedure</h1>
+    <h2>Experimental Steps</h2>
+    <ul>
+        <li>Connect the optical source to the single-mode fibre.</li>
+        <li>Connect the output end to the optical power meter.</li>
+        <li>Set the required operating wavelength.</li>
+        <li>Measure and record the input and output optical power.</li>
+        <li>Calculate the attenuation in dB/km.</li>
+        <li>Repeat the measurement using multimode fibre.</li>
+        <li>Measure output power with the fibre straight.</li>
+        <li>Bend the fibre using the selected bend radius.</li>
+        <li>Record the bent output power and calculate bending loss.</li>
+        <li>Compare the results for both fibre types.</li>
+    </ul>
+</section>
+
+<section id="simulation" class="page-section">
+    <h1>Simulation</h1>
+    <h2>Optical Fibre Loss Simulation</h2>
+    <p>Click the button below to open your optical fibre simulation.</p>
+    <a href="./simulation/lab.html" class="simulation-button">Start Simulation →</a>
+</section>
+
+<section id="posttest" class="page-section">
+    <h1>Posttest</h1>
+    <h2>Evaluate Your Understanding</h2>
+    <p>Answer these questions after completing the experiment.</p>
+
+    <form id="posttest-form">
+
+    <div class="quiz-question" data-answer="c">
+        <div class="question-title">1. Which formula is used to calculate attenuation coefficient?</div>
+        <label class="quiz-option"><input type="radio" name="posttest_q1" value="a"> a) α = L/Pin</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q1" value="b"> b) α = Pin × Pout</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q1" value="c"> c) α = (10/L) log₁₀(Pin/Pout)</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q1" value="d"> d) α = Pin + Pout</label>
+        <div class="explanation"><b>Correct Answer: c.</b><br>This formula calculates attenuation per unit length in dB/km.</div>
+    </div>
+
+    <div class="quiz-question" data-answer="b">
+        <div class="question-title">2. If input power is greater than output power, what does it indicate?</div>
+        <label class="quiz-option"><input type="radio" name="posttest_q2" value="a"> a) Optical amplification</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q2" value="b"> b) Optical power loss</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q2" value="c"> c) No transmission</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q2" value="d"> d) Increased fibre length</label>
+        <div class="explanation"><b>Correct Answer: b.</b><br>The difference between input and output power indicates power lost during transmission.</div>
+    </div>
+
+    <div class="quiz-question" data-answer="a">
+        <div class="question-title">3. Which formula is used to calculate bending loss?</div>
+        <label class="quiz-option"><input type="radio" name="posttest_q3" value="a"> a) Lb = 10 log₁₀(Pstraight/Pbent)</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q3" value="b"> b) Lb = Pin + Pout</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q3" value="c"> c) Lb = L/Pout</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q3" value="d"> d) Lb = Pin × L</label>
+        <div class="explanation"><b>Correct Answer: a.</b><br>Bending loss is calculated by comparing straight and bent output power.</div>
+    </div>
+
+    <div class="quiz-question" data-answer="c">
+        <div class="question-title">4. What is macrobending?</div>
+        <label class="quiz-option"><input type="radio" name="posttest_q4" value="a"> a) A change in wavelength</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q4" value="b"> b) A change in electrical current</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q4" value="c"> c) Bending of fibre with a relatively large visible curve</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q4" value="d"> d) Increase in optical frequency</label>
+        <div class="explanation"><b>Correct Answer: c.</b><br>Macrobending occurs when the fibre is bent around a relatively large curve.</div>
+    </div>
+
+    <div class="quiz-question" data-answer="b">
+        <div class="question-title">5. What is microbending?</div>
+        <label class="quiz-option"><input type="radio" name="posttest_q5" value="a"> a) A very long fibre</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q5" value="b"> b) Small local distortions or bends in the fibre</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q5" value="c"> c) Optical amplification</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q5" value="d"> d) A change in colour</label>
+        <div class="explanation"><b>Correct Answer: b.</b><br>Microbending refers to small-scale distortions that can cause light loss.</div>
+    </div>
+
+    <div class="quiz-question" data-answer="b">
+        <div class="question-title">6. Which statement about bending loss in SM and MM fibre is correct?</div>
+        <label class="quiz-option"><input type="radio" name="posttest_q6" value="a"> a) Single-mode fibre never experiences bending loss</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q6" value="b"> b) Loss depends on fibre design, wavelength and bend radius</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q6" value="c"> c) Neither type experiences bending loss</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q6" value="d"> d) Loss depends only on cable colour</label>
+        <div class="explanation"><b>Correct Answer: b.</b><br>Bend sensitivity depends on fibre construction, operating wavelength and bend radius.</div>
+    </div>
+
+    <div class="quiz-question" data-answer="a">
+        <div class="question-title">7. In a conventional multimode fibre, which modes may be more sensitive to bending?</div>
+        <label class="quiz-option"><input type="radio" name="posttest_q7" value="a"> a) Higher-order modes</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q7" value="b"> b) Only the fundamental mode</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q7" value="c"> c) Electrical modes</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q7" value="d"> d) No modes</label>
+        <div class="explanation"><b>Correct Answer: a.</b><br>Higher-order modes are often less strongly confined and can be stripped by bends.</div>
+    </div>
+
+    <div class="quiz-question" data-answer="a">
+        <div class="question-title">8. What is the purpose of using the same wavelength when comparing two fibres?</div>
+        <label class="quiz-option"><input type="radio" name="posttest_q8" value="a"> a) To make the comparison fair</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q8" value="b"> b) To increase the fibre length</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q8" value="c"> c) To remove all connector loss</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q8" value="d"> d) To change multimode fibre into single-mode fibre</label>
+        <div class="explanation"><b>Correct Answer: a.</b><br>Keeping test conditions such as wavelength consistent makes the comparison more meaningful.</div>
+    </div>
+
+    <div class="quiz-question" data-answer="b">
+        <div class="question-title">9. Which action helps reduce unwanted bending loss during installation?</div>
+        <label class="quiz-option"><input type="radio" name="posttest_q9" value="a"> a) Making very sharp bends</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q9" value="b"> b) Maintaining the recommended minimum bend radius</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q9" value="c"> c) Crushing the fibre jacket</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q9" value="d"> d) Knotting the fibre</label>
+        <div class="explanation"><b>Correct Answer: b.</b><br>Respecting the manufacturer's minimum bend radius helps limit bend-induced loss.</div>
+    </div>
+
+    <div class="quiz-question" data-answer="a">
+        <div class="question-title">10. What is the main aim of comparing single-mode and multimode fibres?</div>
+        <label class="quiz-option"><input type="radio" name="posttest_q10" value="a"> a) To compare attenuation and bending-loss behaviour under controlled conditions</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q10" value="b"> b) To measure electrical resistance</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q10" value="c"> c) To determine sound velocity</label>
+        <label class="quiz-option"><input type="radio" name="posttest_q10" value="d"> d) To compare battery capacity</label>
+        <div class="explanation"><b>Correct Answer: a.</b><br>The experiment measures and compares power loss in both fibre types, including the effect of bending.</div>
+    </div>
+
+    <div class="quiz-actions">
+        <button type="button" class="quiz-btn submit-btn" onclick="submitQuiz('posttest-form','posttest-score')">Submit Posttest</button>
+        <button type="button" class="quiz-btn reset-btn" onclick="resetQuiz('posttest-form','posttest-score')">Reset</button>
+    </div>
+    <div id="posttest-score" class="score-box"></div>
+    </form>
+</section>
+
+<section id="references" class="page-section">
+    <h1>References</h1>
+
+    <h2>Reference Books</h2>
+    <ul>
+        <li>Optical Fiber Communications – Gerd Keiser.</li>
+        <li>Fiber-Optic Communication Systems – Govind P. Agrawal.</li>
+    </ul>
+
+    <h2>Online Study Materials</h2>
+    <ul>
+        <li>
+            Optical Fibre Testing – Measuring Loss and Attenuation:
+            <a href="https://www.thefoa.org/tech/ref/testing/test/loss.html" target="_blank" rel="noopener noreferrer">FOA Reference</a>
+        </li>
+        <li>
+            Bend-Insensitive Optical Fibre:
+            <a href="https://www.thefoa.org/tech/ref/fiber/BIfiber.html" target="_blank" rel="noopener noreferrer">FOA Reference</a>
+        </li>
+        <li>
+            Optical Fibre Basics:
+            <a href="https://www.thefoa.org/tech/ref/basic/fiber.html" target="_blank" rel="noopener noreferrer">FOA Reference</a>
+        </li>
+        <li>
+            ITU-T Recommendation G.657:
+            <a href="https://www.itu.int/rec/T-REC-G.657/en" target="_blank" rel="noopener noreferrer">ITU-T Reference</a>
+        </li>
+    </ul>
+
+    <h2>Learning Outcomes</h2>
+    <ul>
+        <li>Define attenuation and bending loss in optical fibres.</li>
+        <li>Calculate attenuation coefficient in dB/km.</li>
+        <li>Calculate bending loss from straight and bent output power.</li>
+        <li>Identify differences between single-mode and multimode fibres.</li>
+        <li>Compare fibre loss under controlled measurement conditions.</li>
+    </ul>
+
+    <h2>Experiment Information</h2>
+    <ul>
+        <li>Experiment Title: Measurement of Attenuation and Bending Losses in Single-Mode vs Multimode Fibres</li>
+        <li>Subject: Optical Fibre Communication</li>
+        <li>Experiment Type: Virtual Lab Simulation</li>
+    </ul>
+</section>
+
+<section id="feedback" class="page-section">
+    <h1>Feedback</h1>
+    <h2>Experiment Feedback</h2>
+    <p>Thank you for using this Virtual Lab experiment.</p>
+</section>
+
+</main>
+</div>
+
+<footer class="footer">
+    Virtual Labs | Attenuation and Bending Loss Experiment
+</footer>
+
+<script>
+function showPage(pageId, element) {
+    document.querySelectorAll('.page-section').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.querySelectorAll('.sidebar a').forEach(link => {
+        link.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+    element.classList.add('active');
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+function toggleSidebar() {
+    document.getElementById('mainContainer').classList.toggle('sidebar-hidden');
+}
+
+function submitQuiz(formId, scoreBoxId) {
+    const form = document.getElementById(formId);
+    const questions = form.querySelectorAll('.quiz-question');
+    let score = 0;
+
+    questions.forEach(question => {
+        const correctAnswer = question.getAttribute('data-answer');
+        const options = question.querySelectorAll('.quiz-option');
+        const selectedInput = question.querySelector('input[type="radio"]:checked');
+        const explanation = question.querySelector('.explanation');
+
+        options.forEach(option => {
+            option.classList.remove('correct', 'incorrect');
+
+            const input = option.querySelector('input');
+
+            if (input.value === correctAnswer) {
+                option.classList.add('correct');
+            }
+        });
+
+        if (selectedInput) {
+            if (selectedInput.value === correctAnswer) {
+                score++;
+            } else {
+                selectedInput.parentElement.classList.add('incorrect');
+            }
+        }
+
+        explanation.classList.add('show');
+    });
+
+    const scoreBox = document.getElementById(scoreBoxId);
+    scoreBox.textContent = `Your Score: ${score} / ${questions.length}`;
+    scoreBox.classList.add('show');
+}
+
+function resetQuiz(formId, scoreBoxId) {
+    const form = document.getElementById(formId);
+    form.reset();
+
+    form.querySelectorAll('.quiz-option').forEach(option => {
+        option.classList.remove('correct', 'incorrect');
+    });
+
+    form.querySelectorAll('.explanation').forEach(explanation => {
+        explanation.classList.remove('show');
+    });
+
+    const scoreBox = document.getElementById(scoreBoxId);
+    scoreBox.classList.remove('show');
+    scoreBox.textContent = '';
+}
+</script>
+
+</body>
+</html>
